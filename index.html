@@ -542,7 +542,7 @@ drawPack();
 /* ---------- 出發倒數 ---------- */
 (()=>{const S=new Date('2027-02-27T00:00:00+08:00'),E=new Date('2027-03-08T00:00:00+08:00'),el=document.getElementById('cd');
  const tick=()=>{const n=new Date();if(n>=E){el.hidden=true;return}el.hidden=false;
-  if(n<S){const ms=S-n,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5);document.getElementById('cdL').textContent='距離出發倒數';document.getElementById('cdS').textContent='2/27（六）';document.getElementById('cdB').innerHTML=`<div><b>${d}</b><span>天</span></div><div><b>${String(h).padStart(2,'0')}</b><span>時</span></div>`}
+  if(n<S){const am=k=>{const t=new Date(n);t.setMonth(t.getMonth()+k);return t};let mo=(S.getFullYear()-n.getFullYear())*12+S.getMonth()-n.getMonth();while(mo>0&&am(mo)>S)mo--;const base=am(mo),ms=S-base,d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),box=(v,u)=>`<div><b>${v}</b><span>${u}</span></div>`;document.getElementById('cdL').textContent='距離出發倒數';document.getElementById('cdS').textContent='2/27（六）';document.getElementById('cdB').innerHTML=(mo>0?box(mo,'月'):'')+box(d,'天')+box(String(h).padStart(2,'0'),'時')}
   else{const d=Math.floor((n-S)/864e5)+1;document.getElementById('cdL').textContent='旅行中';document.getElementById('cdS').textContent='2/27–3/7';document.getElementById('cdB').innerHTML=`<div><span>第</span><b>${d}</b><span>天</span></div>`}};
  tick();setInterval(tick,60000)})();
 const fromHash=()=>{const h=location.hash.slice(1);if(h==='todo')return -1;if(h==='pack')return -3;if(h==='cost'&&SHOW_COST)return -2;const i=D.findIndex(x=>hid(x)===h);return i>=0?i:todayIdx>=0?todayIdx:beforeTrip?-1:0};
